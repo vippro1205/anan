@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>ANAN DỄ THƯƠNG LUNG LINH</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #ffe8f0;
+    font-family: Arial, sans-serif;
+}
+
+/* chữ bay */
+.fly-text {
+    position: absolute;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff2f75;
+    text-shadow: 0 0 10px rgba(255,150,180,0.9),
+                 0 0 20px rgba(255,180,200,0.6);
+    animation: floatMove 6s linear infinite;
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* chuyển động bay */
+@keyframes floatMove {
+    0%   { transform: translate(0,0) scale(0.9); opacity: 1; }
+    25%  { transform: translate(150px,-100px) scale(1); opacity: 0.9; }
+    50%  { transform: translate(-120px,-250px) scale(1.1); opacity: 0.8; }
+    75%  { transform: translate(180px,80px) scale(1); opacity: 0.9; }
+    100% { transform: translate(0,0) scale(0.9); opacity: 1; }
+}
+
+/* icon lung linh */
+.spark-icon {
+    position: absolute;
+    font-size: 26px;
+    animation: sparkleMove 7s linear infinite;
+    opacity: 0;
+    user-select: none;
+}
+
+@keyframes sparkleMove {
+    0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+    20%  { opacity: 1; }
+    50%  { transform: translateY(-200px) scale(1); opacity: 0.9; }
+    100% { transform: translateY(-320px) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Danh sách icon lung linh
+const icons = ["💗", "✨", "💕", "🌸", "🌺", "💛", "🦋", "⭐", "🌼", "💖", "✨", "🌟"];
+
+// Tạo chữ bay
+function createFloatingText() {
+    const text = document.createElement("div");
+    text.className = "fly-text";
+    text.innerHTML = "💗 ANAN DỄ THƯƠNG 💗";
+    
+    // vị trí random
+    text.style.left = Math.random() * window.innerWidth + "px";
+    text.style.top = Math.random() * window.innerHeight + "px";
+
+    // thời gian random
+    text.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(text);
+
+    setTimeout(() => text.remove(), 11000);
+}
+
+// Tạo icon lung linh bay
+function createSparkIcon() {
+    const icon = document.createElement("div");
+    icon.className = "spark-icon";
+    icon.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+
+    icon.style.left = Math.random() * window.innerWidth + "px";
+    icon.style.bottom = "-30px";
+
+    icon.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(icon);
+
+    setTimeout(() => icon.remove(), 9000);
+}
+
+// tạo liên tục
+setInterval(createFloatingText, 500);
+setInterval(createSparkIcon, 300);
+</script>
+
+</body>
+</html>
